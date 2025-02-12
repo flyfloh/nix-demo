@@ -184,6 +184,11 @@
       # Let's move on to building NixOS systems. The main building
       # blocks are NixOS modules.
       #
+      # See: https://nixos.org/manual/nixos/stable/#sec-configuration-syntax
+      # Options search: https://search.nixos.org/options
+      #
+      # Real example: https://github.com/blitz/nix-configs/blob/master/modules/work-dhcp.nix
+      #
       # Here is a minimal example.
       modules.default = { config, lib, ... }:
         with lib;
