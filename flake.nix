@@ -1,4 +1,5 @@
 # Welcome to the Nix/Nixpkgs/NixOS demo!
+# https://github.com/blitz/nix-demo
 #
 # This is not meant as a tutorial. We are going through usage examples
 # to see what you can do with Nix.
