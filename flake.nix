@@ -116,7 +116,7 @@
         stdenv = pkgs.clangStdenv;
 
         # Use a different OpenSSL version.
-        openssl = pkgs.openssl_3_3;
+        openssl = pkgs.openssl_3_5;
       };
 
       # We can massage everything from nixpkgs as well.
@@ -139,13 +139,14 @@
       packages.x86_64-linux.helloPython = pkgs.python313Packages.callPackage ./python { };
 
       # We can use different Python versions as well.
-      packages.x86_64-linux.helloPython39 = pkgs.python39Packages.callPackage selfPkgs.helloPython.override { };
+      packages.x86_64-linux.helloPython311 = pkgs.python311Packages.callPackage selfPkgs.helloPython.override { };
+
       # What about quick'n'dirty shell scripts?
       #
       # The different Python versions coexist without problems.
       packages.x86_64-linux.twoPythons = pkgs.writeShellScriptBin "two-pythons" ''
         ${lib.getExe selfPkgs.helloPython}
-        ${lib.getExe selfPkgs.helloPython39}
+        ${lib.getExe selfPkgs.helloPython311}
       '';
 
       ### Let's build some Docker containers.
@@ -233,7 +234,7 @@
       ### NixOS tests
       #
       # See nixpkgs/nixos/tests/bittorrent.nix for a more elaborate test.
-      checks.x86_64-linux.default = pkgs.nixosTest {
+      checks.x86_64-linux.default = pkgs.testers.nixosTest {
         name = "Test for Hello module";
 
         nodes.machine = { ... }: {
@@ -258,7 +259,7 @@
       ### Patching software everywhere
       #
       # To patch software globally in a NixOS system, we use overlays.
-      checks.x86_64-linux.patched-openssl = pkgs.nixosTest {
+      checks.x86_64-linux.patched-openssl = pkgs.testers.nixosTest {
         name = "Test whether modified kernel boots";
 
         nodes.machine = { lib, ... }: {
@@ -281,7 +282,7 @@
 
       # For example for embedded systems, it's useful to tweak and
       # patch the Linux kernel.
-      checks.x86_64-linux.custom-kernel = pkgs.nixosTest {
+      checks.x86_64-linux.custom-kernel = pkgs.testers.nixosTest {
         name = "Test whether modified kernel boots";
 
         nodes.machine = { lib, pkgs, ... }: {
@@ -295,7 +296,7 @@
               # We could apply patches here as well.
               patch = null;
 
-              extraStructuredConfig = {
+              structuredExtraConfig = {
                 # Secure, but has performance impact.
                 INIT_ON_ALLOC_DEFAULT_ON = lib.kernel.yes;
                 INIT_ON_FREE_DEFAULT_ON = lib.kernel.yes;

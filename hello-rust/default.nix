@@ -13,7 +13,7 @@ rustPlatform.buildRustPackage {
     hash = "sha256-S1GMXIL4x1mGRzN3G9xuAhf+stsioROc8RidamaEtjI=";
   };
 
-  cargoHash = "sha256-cObQtyh6/uLnXDv7CoWfZyfNa5c3RpVd5znba7vLlwU=";
+  cargoHash = "sha256-qQsYLHY0sUyDz3rWwqUMYDEyjSMhIMeLjUJYwQGOaw8=";
 
   meta = {
     description = "A reverse polish command line calculator";
