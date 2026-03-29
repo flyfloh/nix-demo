@@ -103,6 +103,7 @@
         packages = [
           pkgs.qemu-user
           pkgs.clang-tools
+          pkgs.podman
         ];
       };
 
